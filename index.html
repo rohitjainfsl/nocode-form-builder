@@ -7,21 +7,87 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="container">
-      <div class="sidebaar">
-        <h1>HTML TAGS</h1>
-        <ul class="ul-tags">
-          <li><a href="" data-type="input">Input</a></li>
-          <li><a href="" data-type="radio">Gender</a></li>
-          <li><a href="" data-type="email">E-Mail</a></li>
-          <li><a href="" data-type="number">Phone no.</a></li>
-          <li><a href="" data-type="dob">DOB</a></li>
-          <li><a href="" data-type="age">Age</a></li>
-          <li><a href="" data-type="button">Submit</a></li>
-        </ul>
-      </div>
-      <div class="rightbaar">
-        <h2>FORM MAKER</h2>
+    <div class="app-container">
+      <header class="toolbar">
+        <div class="logo">FormCraft</div>
+        <div class="actions">
+          <button id="new-form-btn" class="btn secondary">New Form</button>
+          <button id="save-form-btn" class="btn primary">Save Form</button>
+          <button id="saved-forms-btn" class="btn secondary">My Forms</button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <aside class="sidebar components-panel">
+          <div class="panel-header">Components</div>
+          <div class="components-list" id="components-list">
+            <button class="component-item" data-type="text">
+              <span class="icon">abc</span> Text Input
+            </button>
+            <button class="component-item" data-type="textarea">
+              <span class="icon">notes</span> Text Area
+            </button>
+            <button class="component-item" data-type="select">
+              <span class="icon">list</span> Select Menu
+            </button>
+            <button class="component-item" data-type="radio">
+              <span class="icon">radio_button_checked</span> Radio Choice
+            </button>
+            <button class="component-item" data-type="checkbox">
+              <span class="icon">check_box</span> Checkbox
+            </button>
+            <button class="component-item" data-type="datalist">
+              <span class="icon">search</span> Datalist
+            </button>
+            <button class="component-item" data-type="date">
+              <span class="icon">calendar_today</span> Date Picker
+            </button>
+            <button class="component-item" data-type="email">
+              <span class="icon">alternate_email</span> Email
+            </button>
+            <button class="component-item" data-type="number">
+              <span class="icon">123</span> Number
+            </button>
+            <button class="component-item" data-type="submit">
+              <span class="icon">smart_button</span> Submit Button
+            </button>
+          </div>
+        </aside>
+
+        <section class="canvas">
+          <div class="canvas-header">
+            <h2 id="form-title">Untitled Form</h2>
+          </div>
+          <div id="form-preview" class="form-preview">
+            <!-- Form elements will be injected here -->
+            <div class="empty-state">
+              <p>Click a component to add it to your form</p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="sidebar properties-panel" id="properties-panel">
+          <div class="panel-header">Properties</div>
+          <div id="no-selection-msg" class="no-selection">
+            Select an element to edit its properties
+          </div>
+          <div id="properties-form-container" class="hidden">
+            <!-- Properties form will be injected here -->
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <!-- Modal for Saved Forms -->
+    <div id="forms-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Saved Forms</h3>
+          <button id="close-modal">&times;</button>
+        </div>
+        <div id="saved-forms-list" class="forms-list">
+          <!-- Saved forms will be listed here -->
+        </div>
       </div>
     </div>
 
